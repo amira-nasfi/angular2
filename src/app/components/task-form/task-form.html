@@ -1,0 +1,42 @@
+<section class="task-form">
+  <h2>Create a New Task</h2>
+
+  <form [formGroup]="taskForm" (ngSubmit)="onSubmit()" novalidate>
+    <label for="title">Title *</label>
+    <input id="title" type="text" formControlName="title" />
+    <div class="errors" *ngIf="taskForm.get('title')?.invalid && taskForm.get('title')?.touched">
+      <span *ngIf="taskForm.get('title')?.errors?.['required']">Title is required.</span>
+      <span *ngIf="taskForm.get('title')?.errors?.['minlength']">
+        Minimum {{ taskForm.get('title')?.errors?.['minlength'].requiredLength }} characters.
+      </span>
+    </div>
+
+    <label for="description">Description</label>
+    <textarea id="description" formControlName="description"></textarea>
+
+    <label for="priority">Priority</label>
+    <select id="priority" formControlName="priority">
+      <option *ngFor="let p of priorities" [value]="p">{{ p | titlecase }}</option>
+    </select>
+
+    <label for="dueDate">Due Date *</label>
+    <input id="dueDate" type="date" formControlName="dueDate" />
+    <div class="errors" *ngIf="taskForm.get('dueDate')?.invalid && taskForm.get('dueDate')?.touched">
+      <span *ngIf="taskForm.get('dueDate')?.errors?.['required']">Due date is required.</span>
+      <span *ngIf="taskForm.get('dueDate')?.errors?.['pastDate']">Due date must be in the future.</span>
+      <span *ngIf="taskForm.get('dueDate')?.errors?.['invalidDate']">Invalid date.</span>
+    </div>
+
+    <section class="tags" formArrayName="tags">
+      <label>Tags</label>
+      <div *ngFor="let tagCtrl of tags.controls; let i = index" class="tag-row">
+        <input [formControlName]="i" placeholder="Tag" />
+        <button type="button" (click)="removeTag(i)">x</button>
+      </div>
+      <button type="button" (click)="addTag()">+ Add Tag</button>
+    </section>
+
+    <button type="submit" [disabled]="taskForm.invalid">{{ taskForm.dirty ? 'Save Changes' : 'Create Task' }}</button>
+    <button type="button" (click)="taskForm.reset({ priority: 'medium' })">Reset</button>
+  </form>
+</section>

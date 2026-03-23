@@ -1,0 +1,1240 @@
+Angular 101 Workshop ISTMT Sabri BARBARIA 4-Hour Hands-On Training 
+ 
+Page 1 | Angular 101 Workshop 
+ 
+ANGULAR 101 
+Complete Hands-On Workshop 
+From Zero to Production-Ready Angular Developer 
+Duration: 4 Hours  |  Level: Beginner to Intermediate 
+CI-GBM2 TTIS 
+ 
+ 
+Prerequisites: Basic HTML, CSS & JavaScript knowledge 
+  
+
+Angular 101 Workshop ISTMT Sabri BARBARIA 4-Hour Hands-On Training 
+ 
+Page 2 | Angular 101 Workshop 
+Workshop Agenda & Schedule 
+This workshop is designed as an intensive 4-hour session covering all fundamental Angular 
+concepts through theory, live coding, and hands-on labs. Each module builds upon the previous 
+one, culminating in a fully functional Task Manager application. 
+ 
+0:00 - 0:30 Module 1: Angular Overview & Architecture (30 min) 
+ 
+0:30 - 0:55 Module 2: Environment Setup & First App (25 min) 
+ 
+0:55 - 1:35 Module 3: Components In-Depth (40 min) 
+ 
+1:35 - 2:05 Module 4: Templates & Data Binding (30 min) 
+ 
+2:05 - 2:35 Module 5: Built-In Directives (30 min) 
+ 
+2:35 - 3:00 Module 6: Services & Dependency Injection (25 min) 
+ 
+3:00 - 3:25 Module 7: Angular Routing (25 min) 
+ 
+3:25 - 3:45 Module 8: Reactive Forms (20 min) 
+ 
+3:45 - 4:00 Module 9: HTTP Client & Final Q&A (15 min) 
+ 
+Learning Outcomes - By the end of this workshop you will be able to: 
+• Explain Angular architecture: modules, components, services and DI 
+• Create, nest and communicate between components using @Input/@Output 
+• Use all four types of Angular data binding and built-in directives 
+• Build reactive forms with validation and handle user input 
+• Navigate between pages with Angular Router and pass route parameters 
+• Call REST APIs with HttpClient and handle observable streams 
+• Apply best practices: feature modules, lazy loading, standalone components 
+  
+
+Angular 101 Workshop ISTMT Sabri BARBARIA 4-Hour Hands-On Training 
+ 
+Page 3 | Angular 101 Workshop 
+Module 1: Angular Overview & Architecture 
+Duration: 30 minutes  |  Format: Lecture + Discussion 
+1.1 What is Angular? 
+Angular is a platform and framework for building single-page client applications using HTML and 
+TypeScript. Developed and maintained by Google, it was released in September 2016 (Angular 
+2+) as a complete rewrite of AngularJS (1.x). Angular provides a comprehensive solution 
+including a component framework, a collection of well-integrated libraries (routing, forms, HTTP 
+client) and developer tools. 
+ 
+Aspect Angular React Vue 
+Type Full Framework UI Library Progressive FW 
+Language TypeScript JS / TSX JS / TS 
+Learning Curve Steep Moderate Gentle 
+Data Binding Two-way One-way Two-way 
+State Mgmt Services/Signals Redux/Zustand Pinia/Vuex 
+Backed by Google Meta Community 
+ 
+1.2 Angular Architecture — Core Building Blocks 
+Angular applications are built around the following key building blocks: 
+ 
+Building Block Description 
+NgModules Group related components, directives, pipes and services. Every app has at 
+least one root module: AppModule. 
+Components The core UI building blocks. Each controls a patch of the screen via a 
+TypeScript class, HTML template, and CSS. 
+Templates Extended HTML with Angular syntax: interpolation, bindings, directives and 
+pipes. 
+Metadata Decorators (@Component, @NgModule) that tell Angular how to process a 
+class. 
+Data Binding Coordinates parts of a template with parts of a component (4 types). 
+Directives Classes that add behaviour to DOM elements. Structural and attribute 
+directives. 
+Services Shared business logic classes provided via dependency injection. 
+Router Maps URL paths to components and manages in-app navigation. 
+ 
+
+Angular 101 Workshop ISTMT Sabri BARBARIA 4-Hour Hands-On Training 
+ 
+Page 4 | Angular 101 Workshop 
+1.3 Angular Versions & Release Cadence 
+Angular follows a predictable release schedule: one major version every 6 months, with LTS 
+support for 18 months. 
+• Angular 15 (Nov 2022): Standalone components became stable 
+• Angular 16 (May 2023): Signals introduced as developer preview 
+• Angular 17 (Nov 2023): New control flow syntax (@if, @for), deferrable views (@defer) 
+• Angular 18/19 (2024): Signals stable, zoneless change detection, SSR improvements 
+ 
+Key Concept: Standalone Components (Angular 15+) 
+• Components can now exist without being declared in an NgModule 
+• Standalone components use imports:[] directly in @Component decorator 
+• This workshop covers both NgModule-based and Standalone patterns 
+• New Angular 17+ projects default to standalone architecture 
+  
+
+Angular 101 Workshop ISTMT Sabri BARBARIA 4-Hour Hands-On Training 
+ 
+Page 5 | Angular 101 Workshop 
+Module 2: Environment Setup & First App 
+Duration: 25 minutes  |  Format: Live Coding Lab 
+2.1 Prerequisites 
+• Node.js 18+ LTS — download at nodejs.org 
+• npm 9+ (bundled with Node) or yarn 1.22+ 
+• VS Code with Angular Language Service & ESLint extensions 
+• Chrome + Angular DevTools browser extension 
+ 
+2.2 Installing the Angular CLI 
+# Install Angular CLI globally 
+npm install -g @angular/cli 
+ 
+# Verify installation 
+ng version 
+# Should show: Angular CLI: 17.x.x   Node: 18.x.x 
+ 
+2.3 Creating Your First Project 
+# Create a new Angular project 
+ng new task-manager --routing --style=scss 
+ 
+# Answer the CLI prompts: 
+# ? Would you like to enable Server-Side Rendering (SSR)? No 
+ 
+cd task-manager 
+ 
+# Start the development server (auto-opens browser at localhost:4200) 
+ng serve --open 
+ 
+2.4 Project Structure Explained 
+task-manager/ 
+  src/ 
+    app/ 
+      app.component.ts       <- Root component (TypeScript class) 
+      app.component.html     <- Root component template 
+      app.component.scss     <- Component-scoped styles 
+      app.component.spec.ts  <- Unit tests 
+      app.module.ts          <- Root NgModule 
+      app-routing.module.ts  <- Route definitions 
+    assets/                  <- Static files (images, fonts, JSON) 
+    environments/            <- env.ts / env.prod.ts 
+
+Angular 101 Workshop ISTMT Sabri BARBARIA 4-Hour Hands-On Training 
+ 
+Page 6 | Angular 101 Workshop 
+    index.html               <- Single HTML shell (hosts <app-root>) 
+    main.ts                  <- Bootstrap entry point 
+    styles.scss              <- Global stylesheet 
+  angular.json               <- CLI workspace config (build targets) 
+  package.json               <- npm dependencies 
+  tsconfig.json              <- TypeScript compiler options 
+ 
+2.5 Angular CLI Quick Reference 
+Command Shorthand Purpose 
+ng generate component <name> ng g c <name> Create component (4 files) 
+ng generate service <name> ng g s <name> Create service 
+ng generate module <name> ng g m <name> Create NgModule 
+ng generate pipe <name> ng g p <name> Create pipe 
+ng generate guard <name> ng g g <name> Create route guard 
+ng generate directive <name> ng g d <name> Create directive 
+ng build ng b Production build (dist/) 
+ng test ng t Run unit tests (Karma) 
+ng e2e  Run E2E tests (Cypress/Playwright) 
+ng lint  Run ESLint 
+ng update  Update packages 
+  
+
+Angular 101 Workshop ISTMT Sabri BARBARIA 4-Hour Hands-On Training 
+ 
+Page 7 | Angular 101 Workshop 
+Module 3: Components In-Depth 
+Duration: 40 minutes  |  Format: Theory + 3 Labs 
+3.1 The @Component Decorator 
+A component is the fundamental UI building block. It is a TypeScript class decorated with 
+@Component, which provides metadata telling Angular how to create and display the 
+component. 
+// src/app/task-card/task-card.component.ts 
+import { Component, Input, Output, EventEmitter, OnInit, OnDestroy } from 
+'@angular/core'; 
+import { Task } from '../../models/task.model'; 
+ 
+@Component({ 
+  selector: 'app-task-card',        // Custom HTML tag: <app-task-card> 
+  templateUrl: './task-card.component.html', 
+  styleUrls: ['./task-card.component.scss'], 
+  // changeDetection: ChangeDetectionStrategy.OnPush  // Performance optimisation 
+}) 
+export class TaskCardComponent implements OnInit, OnDestroy { 
+  @Input() task!: Task;             // Receive data from parent 
+  @Output() taskComplete = new EventEmitter<number>(); 
+ 
+  ngOnInit(): void { 
+    console.log('Component initialised:', this.task.title); 
+  } 
+ 
+  ngOnDestroy(): void { 
+    console.log('Component destroyed - clean up subscriptions here!'); 
+  } 
+} 
+ 
+3.2 Component Communication 
+@Input - Parent to Child 
+Pass data DOWN the component tree using @Input properties. The parent binds values using 
+square brackets []. 
+// PARENT TEMPLATE (app.component.html) 
+<app-task-card 
+  [task]="selectedTask" 
+  [isHighlighted]="true" 
+  title="Static string value" 
+></app-task-card> 
+ 
+// CHILD COMPONENT (task-card.component.ts) 
+@Input() task!: Task; 
+@Input() isHighlighted = false; 
+
+Angular 101 Workshop ISTMT Sabri BARBARIA 4-Hour Hands-On Training 
+ 
+Page 8 | Angular 101 Workshop 
+@Input() title = ''; 
+ 
+// Angular 16+ - Input with required flag 
+@Input({ required: true }) task!: Task; 
+ 
+// Angular 16+ - Input with transform function 
+@Input({ transform: booleanAttribute }) isHighlighted = false; 
+ 
+@Output - Child to Parent 
+Emit events UP the component tree using @Output and EventEmitter. The parent listens using 
+parentheses (). 
+// CHILD COMPONENT (task-card.component.ts) 
+@Output() taskComplete = new EventEmitter<number>(); 
+@Output() taskDeleted = new EventEmitter<Task>(); 
+@Output() taskEdited = new EventEmitter<Task>(); 
+ 
+onComplete(): void { 
+  this.taskComplete.emit(this.task.id); 
+} 
+ 
+// PARENT TEMPLATE 
+<app-task-card 
+  [task]="t" 
+  (taskComplete)="handleComplete($event)" 
+  (taskDeleted)="handleDelete($event)" 
+></app-task-card> 
+ 
+// PARENT COMPONENT 
+handleComplete(taskId: number): void { 
+  this.taskService.markComplete(taskId); 
+} 
+ 
+Content Projection with ng-content 
+// card-wrapper.component.html (child) 
+<div class='card'> 
+  <div class='card-header'> 
+    <ng-content select='[slot=header]'></ng-content> 
+  </div> 
+  <div class='card-body'> 
+    <ng-content></ng-content> 
+  </div> 
+  <div class='card-footer'> 
+    <ng-content select='[slot=footer]'></ng-content> 
+  </div> 
+</div> 
+ 
+<!-- USAGE (parent template) --> 
+<app-card-wrapper> 
+
+Angular 101 Workshop ISTMT Sabri BARBARIA 4-Hour Hands-On Training 
+ 
+Page 9 | Angular 101 Workshop 
+  <h3 slot='header'>Task Title</h3> 
+  <p>Task description goes here...</p> 
+  <button slot='footer'>Mark Done</button> 
+</app-card-wrapper> 
+ 
+3.3 Component Lifecycle Hooks 
+Hook When It Fires Common Use Case 
+ngOnChanges Before ngOnInit; on every 
+@Input change 
+React to changing input values 
+ngOnInit After first ngOnChanges Fetch initial data, setup 
+subscriptions 
+ngDoCheck After every change detection run Custom change detection logic 
+ngAfterContentInit After ng-content projection Access ContentChild references 
+ngAfterContentChecked After every content check Respond to projected content 
+changes 
+ngAfterViewInit After view + children initialised Access @ViewChild references 
+ngAfterViewChecked After every view check Respond to view changes 
+ngOnDestroy Before component is removed Unsubscribe, clear timers, cleanup 
+ 
+// Full lifecycle demo 
+export class TaskCardComponent implements OnInit, OnChanges, OnDestroy { 
+  private destroy$ = new Subject<void>();  // For takeUntil pattern 
+ 
+  ngOnChanges(changes: SimpleChanges): void { 
+    if (changes['task'] && !changes['task'].firstChange) { 
+      console.log('task changed from', changes['task'].previousValue, 
+                  'to', changes['task'].currentValue); 
+    } 
+  } 
+ 
+  ngOnInit(): void { 
+    this.someService.data$ 
+      .pipe(takeUntil(this.destroy$))  // Auto-unsubscribe on destroy 
+      .subscribe(data => this.processData(data)); 
+  } 
+ 
+  ngOnDestroy(): void { 
+    this.destroy$.next();   // Trigger completion 
+    this.destroy$.complete(); 
+  } 
+} 
+ 
+3.4 LAB - Build the TaskCard Component 
+
+Angular 101 Workshop ISTMT Sabri BARBARIA 4-Hour Hands-On Training 
+ 
+Page 10 | Angular 101 Workshop 
+Lab 3.4 Instructions 
+• 1. Run: ng generate component components/task-card 
+• 2. Create Task interface in src/app/models/task.model.ts (id, title, description, priority, 
+dueDate, completed, tags) 
+• 3. Add @Input() task: Task to the component class 
+• 4. Add @Output() statusChanged = new EventEmitter<Task>() 
+• 5. Display task title, description, priority badge and due date in the template 
+• 6. Add a 'Mark Complete' button that emits statusChanged with the updated task 
+• 7. Use the component in app.component.html with a sample task object 
+• 8. Style with SCSS: priority colors (red/orange/green), card shadow, hover effect 
+  
+
+Angular 101 Workshop ISTMT Sabri BARBARIA 4-Hour Hands-On Training 
+ 
+Page 11 | Angular 101 Workshop 
+Module 4: Templates & Data Binding 
+Duration: 30 minutes  |  Format: Theory + 2 Labs 
+4.1 The Four Types of Data Binding 
+Type Syntax Direction Use Case 
+Interpolation {{ expression }} TS -> HTML Display text values 
+Property Binding [property]="expr" TS -> HTML Set DOM/component props 
+Event Binding (event)="handler()" HTML -> TS React to user actions 
+Two-Way Binding [(ngModel)]="prop" Both directions Form input sync 
+ 
+4.2 Binding Examples 
+<!-- task-card.component.html --> 
+ 
+<!-- 1. INTERPOLATION - render expressions as text --> 
+<h2>{{ task.title }}</h2> 
+<p>Due: {{ task.dueDate | date:'mediumDate' }}</p> 
+<p>{{ 'Priority: ' + task.priority.toUpperCase() }}</p> 
+<p>Overdue: {{ task.dueDate < today }}</p> 
+ 
+<!-- 2. PROPERTY BINDING - set DOM and component properties --> 
+<img [src]="task.iconUrl" [alt]="task.title"> 
+<button [disabled]="task.completed || isLoading">Complete</button> 
+<div [class.highlight]="task.priority === 'high'">...</div> 
+<div [style.color]="getPriorityColor()">{{ task.priority }}</div> 
+<div [attr.aria-label]="'Task: ' + task.title">...</div> 
+ 
+<!-- 3. EVENT BINDING - listen to DOM events --> 
+<button (click)="toggleComplete()">Mark Done</button> 
+<input (input)="onSearch($event)" (keyup.enter)="submitSearch()"> 
+<div (mouseenter)="showTooltip()" (mouseleave)="hideTooltip()"> 
+ 
+<!-- 4. TWO-WAY BINDING - requires FormsModule --> 
+<input [(ngModel)]="task.title" placeholder="Task title"> 
+<select [(ngModel)]="task.priority"> 
+  <option value='low'>Low</option> 
+  <option value='high'>High</option> 
+</select> 
+ 
+4.3 Template Reference Variables 
+<!-- # creates a local variable referencing the element or component --> 
+<input #searchInput type='text' placeholder='Search tasks...'> 
+
+Angular 101 Workshop ISTMT Sabri BARBARIA 4-Hour Hands-On Training 
+ 
+Page 12 | Angular 101 Workshop 
+<button (click)="search(searchInput.value)">Search</button> 
+ 
+<!-- Reference a child component to call its methods --> 
+<app-task-list #taskList></app-task-list> 
+<button (click)="taskList.refresh()">Refresh List</button> 
+ 
+<!-- Reference a form element --> 
+<form #taskForm='ngForm' (ngSubmit)="onSubmit(taskForm)"> 
+  <input name='title' ngModel required> 
+  <button [disabled]="taskForm.invalid">Submit</button> 
+</form> 
+ 
+4.4 Angular Pipes 
+Pipes transform displayed values in templates. Use | (pipe) operator to chain transformations. 
+<!-- BUILT-IN PIPES --> 
+<p>{{ 'hello world' | uppercase }}</p>           <!-- HELLO WORLD --> 
+<p>{{ 'ANGULAR' | lowercase }}</p>               <!-- angular --> 
+<p>{{ today | date:'fullDate' }}</p>             <!-- Monday, March 9, 2026 --> 
+<p>{{ today | date:'dd/MM/yyyy HH:mm' }}</p>     <!-- 09/03/2026 14:30 --> 
+<p>{{ 1234567.89 | currency:'EUR':'symbol':'1.2-2' }}</p>  <!-- EUR1,234,567.89 --> 
+<p>{{ 0.856 | percent:'1.1-1' }}</p>             <!-- 85.6% --> 
+<p>{{ 42.7654 | number:'1.0-2' }}</p>            <!-- 42.77 --> 
+<p>{{ longText | slice:0:100 }}...</p>           <!-- First 100 chars --> 
+<p>{{ task | json }}</p>                         <!-- JSON debug output --> 
+<p>{{ tasks | async | json }}</p>                <!-- Unwrap observable --> 
+ 
+<!-- CHAINING PIPES --> 
+<p>{{ task.title | uppercase | slice:0:20 }}</p> 
+ 
+// CUSTOM PIPE EXAMPLE 
+@Pipe({ name: 'timeAgo', pure: true }) 
+export class TimeAgoPipe implements PipeTransform { 
+  transform(date: Date): string { 
+    const seconds = Math.floor((Date.now() - date.getTime()) / 1000); 
+    if (seconds < 60) return 'just now'; 
+    if (seconds < 3600) return `${Math.floor(seconds/60)} min ago`; 
+    if (seconds < 86400) return `${Math.floor(seconds/3600)} hours ago`; 
+    return `${Math.floor(seconds/86400)} days ago`; 
+  } 
+} 
+ 
+<!-- Usage --> 
+<span>{{ task.createdAt | timeAgo }}</span> 
+  
+
+Angular 101 Workshop ISTMT Sabri BARBARIA 4-Hour Hands-On Training 
+ 
+Page 13 | Angular 101 Workshop 
+Module 5: Built-In Directives 
+Duration: 30 minutes  |  Format: Theory + 3 Labs 
+5.1 Structural Directives 
+Structural directives change the DOM layout by adding, removing or manipulating elements. 
+They are prefixed with an asterisk (*) which is syntactic sugar for ng-template. 
+*ngIf - Conditional Rendering 
+<!-- Basic *ngIf --> 
+<div *ngIf="task.completed">Task is done!</div> 
+ 
+<!-- *ngIf with else block --> 
+<div *ngIf="tasks.length > 0; else emptyState"> 
+  <app-task-list [tasks]="tasks"></app-task-list> 
+</div> 
+<ng-template #emptyState> 
+  <div class='empty-state'>No tasks yet. Click + to add one!</div> 
+</ng-template> 
+ 
+<!-- *ngIf with then / else --> 
+<ng-container *ngIf="isLoading; then loadingTpl; else contentTpl"></ng-container> 
+<ng-template #loadingTpl><app-spinner /></ng-template> 
+<ng-template #contentTpl><app-task-list /></ng-template> 
+ 
+// Angular 17+ new @if control flow (no CommonModule needed!) 
+@if (tasks.length > 0) { 
+  <app-task-list [tasks]='tasks' /> 
+} @else if (isLoading) { 
+  <app-spinner /> 
+} @else { 
+  <div class='empty'>No tasks found</div> 
+} 
+ 
+*ngFor - List Rendering 
+<!-- Basic *ngFor --> 
+<ul> 
+  <li *ngFor="let task of tasks">{{ task.title }}</li> 
+</ul> 
+ 
+<!-- Full syntax with all exported variables --> 
+<div *ngFor="let task of filteredTasks; 
+             let i = index; 
+             let isFirst = first; 
+             let isLast = last; 
+             let isEven = even; 
+             let isOdd = odd; 
+             trackBy: trackByTaskId"> 
+
+Angular 101 Workshop ISTMT Sabri BARBARIA 4-Hour Hands-On Training 
+ 
+Page 14 | Angular 101 Workshop 
+  <span class='index'>{{ i + 1 }}.</span> 
+  <app-task-card [task]='task'></app-task-card> 
+  <span *ngIf='isFirst' class='badge'>Top Priority</span> 
+</div> 
+ 
+// ALWAYS use trackBy for performance! 
+trackByTaskId(index: number, task: Task): number { 
+  return task.id;  // Return a unique identifier 
+} 
+ 
+// Angular 17+ @for with track (required!) 
+@for (task of tasks; track task.id; let i = $index, last = $last) { 
+  <app-task-card [task]='task' /> 
+} @empty { 
+  <p class='empty'>No tasks found</p> 
+} 
+ 
+*ngSwitch - Multi-Branch Rendering 
+<div [ngSwitch]="task.status"> 
+  <span *ngSwitchCase="'pending'">  Pending...</span> 
+  <span *ngSwitchCase="'in-progress'">In Progress</span> 
+  <span *ngSwitchCase="'completed'">Done!</span> 
+  <span *ngSwitchCase="'cancelled'">Cancelled</span> 
+  <span *ngSwitchDefault>          Unknown status</span> 
+</div> 
+ 
+5.2 Attribute Directives 
+NgClass - Dynamic CSS Classes 
+<!-- Toggle single class --> 
+<div [class.completed]="task.completed">{{ task.title }}</div> 
+ 
+<!-- NgClass with expression object --> 
+<div [ngClass]="{ 
+  'task-completed': task.completed, 
+  'priority-high':  task.priority === 'high', 
+  'priority-medium': task.priority === 'medium', 
+  'priority-low':   task.priority === 'low', 
+  'overdue': isOverdue(task.dueDate) 
+}">{{ task.title }}</div> 
+ 
+<!-- NgClass with array --> 
+<div [ngClass]="['card', 'task-' + task.priority, task.completed ? 'done' : 
+'pending']"> 
+ 
+NgStyle - Dynamic Inline Styles 
+<div [ngStyle]="{ 
+
+Angular 101 Workshop ISTMT Sabri BARBARIA 4-Hour Hands-On Training 
+ 
+Page 15 | Angular 101 Workshop 
+  'color':           task.priority === 'high' ? '#e53935' : '#333', 
+  'font-weight':     task.completed ? 'normal' : 'bold', 
+  'text-decoration': task.completed ? 'line-through' : 'none', 
+  'opacity':         task.completed ? '0.6' : '1' 
+}">{{ task.title }}</div> 
+ 
+Custom Attribute Directive 
+// ng generate directive directives/highlight 
+import { Directive, ElementRef, HostListener, Input, Renderer2 } from 
+'@angular/core'; 
+ 
+@Directive({ selector: '[appHighlight]' }) 
+export class HighlightDirective { 
+  @Input() appHighlight = '#ffff99'; 
+  @Input() defaultColor = 'transparent'; 
+ 
+  constructor(private el: ElementRef, private renderer: Renderer2) {} 
+ 
+  @HostListener('mouseenter') 
+  onMouseEnter(): void { 
+    this.setBackground(this.appHighlight); 
+  } 
+ 
+  @HostListener('mouseleave') 
+  onMouseLeave(): void { 
+    this.setBackground(this.defaultColor); 
+  } 
+ 
+  private setBackground(color: string): void { 
+    this.renderer.setStyle(this.el.nativeElement, 'background-color', color); 
+  } 
+} 
+ 
+<!-- Usage in template --> 
+<p appHighlight="lightblue">Hover over me!</p> 
+<li *ngFor='let task of tasks' 
+    [appHighlight]="task.priority === 'high' ? 'salmon' : 'lightyellow'" 
+>{{ task.title }}</li> 
+  
+
+Angular 101 Workshop ISTMT Sabri BARBARIA 4-Hour Hands-On Training 
+ 
+Page 16 | Angular 101 Workshop 
+Module 6: Services & Dependency Injection 
+Duration: 25 minutes  |  Format: Theory + 2 Labs 
+6.1 What Are Services? 
+Services are singleton classes that encapsulate reusable business logic, data access, and 
+shared state. The Single Responsibility Principle dictates that components should only handle 
+presentation concerns, delegating all other logic to services. 
+ 
+When to Create a Service 
+• Sharing data or state between multiple components 
+• Making HTTP API calls (data fetching layer) 
+• Implementing business rules or calculations 
+• Caching or managing application state 
+• Wrapping browser APIs (localStorage, notifications, geolocation) 
+• Utility functions that are used across the application 
+ 
+6.2 Creating a Service with BehaviorSubject 
+// ng generate service services/task 
+// src/app/services/task.service.ts 
+ 
+import { Injectable } from '@angular/core'; 
+import { BehaviorSubject, Observable } from 'rxjs'; 
+import { map } from 'rxjs/operators'; 
+import { Task } from '../models/task.model'; 
+ 
+@Injectable({ 
+  providedIn: 'root'  // Single instance for the entire app (tree-shakable) 
+}) 
+export class TaskService { 
+  // Private mutable state 
+  private tasksSubject = new BehaviorSubject<Task[]>([ 
+    { id: 1, title: 'Setup project', priority: 'high', 
+      completed: false, description: '', dueDate: new Date(), tags: [] }, 
+  ]); 
+ 
+  // Public read-only observable stream 
+  readonly tasks$ = this.tasksSubject.asObservable(); 
+ 
+  // Derived streams using operators 
+  readonly pendingTasks$ = this.tasks$.pipe( 
+    map(tasks => tasks.filter(t => !t.completed)) 
+  ); 
+  readonly completedCount$ = this.tasks$.pipe( 
+    map(tasks => tasks.filter(t => t.completed).length) 
+
+Angular 101 Workshop ISTMT Sabri BARBARIA 4-Hour Hands-On Training 
+ 
+Page 17 | Angular 101 Workshop 
+  ); 
+ 
+  getTasks(): Task[] { 
+    return [...this.tasksSubject.getValue()];  // Return immutable copy 
+  } 
+ 
+  getTaskById(id: number): Task | undefined { 
+    return this.tasksSubject.getValue().find(t => t.id === id); 
+  } 
+ 
+  addTask(task: Omit<Task, 'id'>): void { 
+    const newTask: Task = { ...task, id: Date.now() }; 
+    const current = this.tasksSubject.getValue(); 
+    this.tasksSubject.next([...current, newTask]); 
+  } 
+ 
+  updateTask(updated: Task): void { 
+    const tasks = this.tasksSubject.getValue().map( 
+      t => t.id === updated.id ? updated : t 
+    ); 
+    this.tasksSubject.next(tasks); 
+  } 
+ 
+  deleteTask(id: number): void { 
+    const tasks = this.tasksSubject.getValue().filter(t => t.id !== id); 
+    this.tasksSubject.next(tasks); 
+  } 
+} 
+ 
+6.3 Injecting and Consuming a Service 
+// OPTION 1: Constructor Injection (traditional approach) 
+@Component({ selector: 'app-task-list', template: '...' }) 
+export class TaskListComponent implements OnInit { 
+  tasks: Task[] = []; 
+ 
+  constructor(private taskService: TaskService) {} 
+ 
+  ngOnInit(): void { 
+    this.taskService.tasks$.subscribe(tasks => this.tasks = tasks); 
+  } 
+} 
+ 
+// OPTION 2: inject() function (Angular 14+ - preferred in standalone) 
+@Component({ ... }) 
+export class TaskListComponent { 
+  private taskService = inject(TaskService); 
+  tasks$ = this.taskService.tasks$;  // Pass directly to async pipe 
+} 
+
+Angular 101 Workshop ISTMT Sabri BARBARIA 4-Hour Hands-On Training 
+ 
+Page 18 | Angular 101 Workshop 
+ 
+// In template - use async pipe to subscribe automatically: 
+// <div *ngFor='let task of tasks$ | async'> 
+ 
+6.4 DI Providers & Scopes 
+Provider Scope Declaration Location Effect 
+providedIn: 'root' @Injectable decorator App-wide singleton (preferred - tree-
+shakable) 
+AppModule 
+providers:[] 
+app.module.ts App-wide, eagerly loaded into bundle 
+FeatureModule 
+providers:[] 
+feature.module.ts Module-scoped singleton 
+Component 
+providers:[] 
+@Component decorator New instance per component (no 
+sharing) 
+ViewProviders:[] @Component decorator Same as providers but invisible to 
+projected content 
+  
+
+Angular 101 Workshop ISTMT Sabri BARBARIA 4-Hour Hands-On Training 
+ 
+Page 19 | Angular 101 Workshop 
+Module 7: Angular Routing 
+Duration: 25 minutes  |  Format: Theory + Lab 
+7.1 Route Configuration 
+// src/app/app-routing.module.ts 
+const routes: Routes = [ 
+  // Redirect root to dashboard 
+  { path: '', redirectTo: '/dashboard', pathMatch: 'full' }, 
+ 
+  // Static routes 
+  { path: 'dashboard', component: DashboardComponent }, 
+  { path: 'tasks', component: TaskListComponent }, 
+ 
+  // Route with URL parameter (:id) 
+  { path: 'tasks/:id', component: TaskDetailComponent }, 
+ 
+  // Nested routes 
+  { path: 'tasks/:id/edit', component: TaskFormComponent }, 
+ 
+  // Child routes 
+  { path: 'settings', component: SettingsComponent, 
+    children: [ 
+      { path: 'profile', component: ProfileComponent }, 
+      { path: 'notifications', component: NotificationsComponent }, 
+      { path: '', redirectTo: 'profile', pathMatch: 'full' } 
+    ] 
+  }, 
+ 
+  // Lazy-loaded feature module (only loaded when user navigates here) 
+  { path: 'reports', 
+    loadChildren: () => import('./features/reports/reports.module') 
+      .then(m => m.ReportsModule) }, 
+ 
+  // Protected route with guard 
+  { path: 'admin', component: AdminComponent, canActivate: [authGuard] }, 
+ 
+  // Wildcard - must always be last! 
+  { path: '**', component: NotFoundComponent } 
+]; 
+ 
+7.2 Router Directives in Templates 
+<!-- app.component.html --> 
+<nav class='sidebar'> 
+  <!-- routerLink: navigate without page reload --> 
+  <a routerLink='/dashboard' 
+     routerLinkActive='active' 
+
+Angular 101 Workshop ISTMT Sabri BARBARIA 4-Hour Hands-On Training 
+ 
+Page 20 | Angular 101 Workshop 
+     [routerLinkActiveOptions]="{ exact: true }"> 
+    Dashboard 
+  </a> 
+  <a routerLink='/tasks' routerLinkActive='active'>Tasks</a> 
+ 
+  <!-- Dynamic links with parameter array --> 
+  <a [routerLink]="['/tasks', task.id]">View Task #{{ task.id }}</a> 
+  <a [routerLink]="['/tasks', task.id, 'edit']">Edit Task</a> 
+ 
+  <!-- With query params: /tasks?status=pending&sort=date --> 
+  <a [routerLink]="['/tasks']" [queryParams]="{status: 'pending', sort: 'date'}"> 
+    Pending Tasks 
+  </a> 
+</nav> 
+ 
+<!-- Router outlet: where components are rendered --> 
+<main> 
+  <router-outlet></router-outlet> 
+</main> 
+ 
+7.3 Reading Route Data in Components 
+import { ActivatedRoute, Router, ParamMap } from '@angular/router'; 
+ 
+@Component({ ... }) 
+export class TaskDetailComponent implements OnInit { 
+  task?: Task; 
+ 
+  constructor( 
+    private route: ActivatedRoute, 
+    private router: Router, 
+    private taskService: TaskService 
+  ) {} 
+ 
+  ngOnInit(): void { 
+    // OPTION A: Snapshot (if component is never reused with different params) 
+    const id = Number(this.route.snapshot.paramMap.get('id')); 
+    this.task = this.taskService.getTaskById(id); 
+ 
+    // OPTION B: Observable (component is reused, e.g. prev/next navigation) 
+    this.route.paramMap.subscribe((params: ParamMap) => { 
+      const id = Number(params.get('id')); 
+      this.task = this.taskService.getTaskById(id); 
+    }); 
+ 
+    // Read query params: /tasks/:id?tab=comments 
+    this.route.queryParamMap.subscribe(q => { 
+      const tab = q.get('tab') ?? 'details'; 
+      this.activeTab = tab; 
+    }); 
+
+Angular 101 Workshop ISTMT Sabri BARBARIA 4-Hour Hands-On Training 
+ 
+Page 21 | Angular 101 Workshop 
+  } 
+ 
+  goBack(): void { this.router.navigate(['/tasks']); } 
+  goToEdit(): void { this.router.navigate(['edit'], { relativeTo: this.route }); } 
+} 
+ 
+7.4 Functional Route Guards (Angular 15+) 
+// src/app/guards/auth.guard.ts 
+import { inject } from '@angular/core'; 
+import { CanActivateFn, Router } from '@angular/router'; 
+import { AuthService } from '../services/auth.service'; 
+ 
+export const authGuard: CanActivateFn = (route, state) => { 
+  const auth = inject(AuthService); 
+  const router = inject(Router); 
+ 
+  if (auth.isLoggedIn()) { 
+    return true;  // Allow navigation 
+  } 
+  // Redirect to login, preserve the URL the user tried to visit 
+  return router.createUrlTree(['/login'], { 
+    queryParams: { returnUrl: state.url } 
+  }); 
+}; 
+ 
+// Other guard types: 
+// CanDeactivateFn - prevent leaving a form with unsaved changes 
+// ResolveFn       - pre-fetch data before route activates 
+// CanMatchFn      - prevent lazy-loaded module from loading 
+  
+
+Angular 101 Workshop ISTMT Sabri BARBARIA 4-Hour Hands-On Training 
+ 
+Page 22 | Angular 101 Workshop 
+Module 8: Reactive Forms 
+Duration: 20 minutes  |  Format: Theory + Lab 
+8.1 Template-Driven vs Reactive Forms 
+Aspect Template-Driven Reactive Forms 
+Module FormsModule ReactiveFormsModule 
+Form model Defined in HTML template Defined in TypeScript class 
+Validation HTML attributes (required, 
+minlength) 
+Validators.required, 
+Validators.minLength 
+Async validation Complex to implement Supported natively 
+Dynamic fields Verbose and tricky Easy with FormArray 
+Unit testing Requires DOM/TestBed Pure TypeScript (no DOM) 
+Best for Simple login/contact forms Complex, dynamic, or large forms 
+ 
+8.2 Reactive Form - Full Implementation 
+// task-form.component.ts 
+import { FormBuilder, FormGroup, FormArray, Validators, AbstractControl } from 
+'@angular/forms'; 
+ 
+@Component({ selector: 'app-task-form', templateUrl: './task-form.component.html' 
+}) 
+export class TaskFormComponent { 
+  taskForm: FormGroup; 
+ 
+  priorities = ['low', 'medium', 'high']; 
+ 
+  constructor(private fb: FormBuilder, private taskService: TaskService) { 
+    this.taskForm = this.fb.group({ 
+      title: [ 
+        '', 
+        [Validators.required, Validators.minLength(3), Validators.maxLength(100)] 
+      ], 
+      description: ['', Validators.maxLength(500)], 
+      priority: ['medium', Validators.required], 
+      dueDate: [null, [Validators.required, this.futureDateValidator]], 
+      tags: this.fb.array([])  // Dynamic list of tag controls 
+    }); 
+  } 
+ 
+  // Convenience getter for FormArray 
+  get tags(): FormArray { 
+    return this.taskForm.get('tags') as FormArray; 
+  } 
+
+Angular 101 Workshop ISTMT Sabri BARBARIA 4-Hour Hands-On Training 
+ 
+Page 23 | Angular 101 Workshop 
+ 
+  addTag(): void { 
+    this.tags.push(this.fb.control('', [Validators.required, 
+Validators.minLength(2)])); 
+  } 
+ 
+  removeTag(index: number): void { 
+    this.tags.removeAt(index); 
+  } 
+ 
+  // Custom validator: date must be in the future 
+  futureDateValidator(control: AbstractControl) { 
+    const date = new Date(control.value); 
+    return date > new Date() ? null : { pastDate: true }; 
+  } 
+ 
+  onSubmit(): void { 
+    if (this.taskForm.valid) { 
+      this.taskService.addTask(this.taskForm.value); 
+      this.taskForm.reset({ priority: 'medium' }); 
+    } else { 
+      this.taskForm.markAllAsTouched();  // Trigger all validation messages 
+    } 
+  } 
+} 
+ 
+<!-- task-form.component.html --> 
+<form [formGroup]='taskForm' (ngSubmit)='onSubmit()' novalidate> 
+ 
+  <!-- Title field with validation --> 
+  <div class='field'> 
+    <label for='title'>Title *</label> 
+    <input id='title' formControlName='title' type='text'> 
+    <div class='errors' *ngIf="taskForm.get('title')?.invalid && 
+taskForm.get('title')?.touched"> 
+      <span *ngIf="taskForm.get('title')?.errors?.['required']">Title is 
+required.</span> 
+      <span *ngIf="taskForm.get('title')?.errors?.['minlength']"> 
+        Minimum {{ taskForm.get('title')?.errors?.['minlength'].requiredLength }} 
+characters. 
+      </span> 
+    </div> 
+  </div> 
+ 
+  <!-- Priority select --> 
+  <div class='field'> 
+    <label>Priority</label> 
+    <select formControlName='priority'> 
+      <option *ngFor='let p of priorities' [value]='p'>{{ p | titlecase }}</option> 
+    </select> 
+  </div> 
+
+Angular 101 Workshop ISTMT Sabri BARBARIA 4-Hour Hands-On Training 
+ 
+Page 24 | Angular 101 Workshop 
+ 
+  <!-- Dynamic Tags with FormArray --> 
+  <div formArrayName='tags'> 
+    <label>Tags</label> 
+    <div *ngFor='let tag of tags.controls; let i = index' class='tag-row'> 
+      <input [formControlName]='i' placeholder='Tag name'> 
+      <button type='button' (click)='removeTag(i)'>x</button> 
+    </div> 
+  </div> 
+  <button type='button' (click)='addTag()'>+ Add Tag</button> 
+ 
+  <button type='submit' [disabled]='taskForm.invalid'> 
+    {{ taskForm.dirty ? 'Save Changes' : 'Create Task' }} 
+  </button> 
+  <button type='button' (click)='taskForm.reset()'>Reset</button> 
+ 
+  <!-- Debug: show form state --> 
+  <!-- <pre>{{ taskForm.value | json }}</pre> --> 
+</form> 
+  
+
+Angular 101 Workshop ISTMT Sabri BARBARIA 4-Hour Hands-On Training 
+ 
+Page 25 | Angular 101 Workshop 
+Module 9: HTTP Client & Observables 
+Duration: 15 minutes  |  Format: Theory + Lab 
+9.1 Setup & Configuration 
+// app.module.ts 
+import { HttpClientModule } from '@angular/common/http'; 
+@NgModule({ imports: [BrowserModule, HttpClientModule] }) 
+export class AppModule {} 
+ 
+// Standalone (Angular 17+) - app.config.ts 
+import { provideHttpClient, withInterceptors } from '@angular/common/http'; 
+export const appConfig: ApplicationConfig = { 
+  providers: [ 
+    provideRouter(routes), 
+    provideHttpClient(withInterceptors([authInterceptor])) 
+  ] 
+}; 
+ 
+9.2 HTTP Service - All CRUD Operations 
+// src/app/services/task-api.service.ts 
+import { HttpClient, HttpParams, HttpErrorResponse } from '@angular/common/http'; 
+import { Observable, throwError } from 'rxjs'; 
+import { catchError, map, retry, tap } from 'rxjs/operators'; 
+ 
+@Injectable({ providedIn: 'root' }) 
+export class TaskApiService { 
+  private readonly apiUrl = 'https://api.example.com/tasks'; 
+ 
+  constructor(private http: HttpClient) {} 
+ 
+  // GET all tasks (with optional filters as query params) 
+  getTasks(filters?: { status?: string; priority?: string }): Observable<Task[]> { 
+    let params = new HttpParams(); 
+    if (filters?.status) params = params.set('status', filters.status); 
+    if (filters?.priority) params = params.set('priority', filters.priority); 
+ 
+    return this.http.get<Task[]>(this.apiUrl, { params }).pipe( 
+      retry({ count: 2, delay: 1000 }), 
+      tap(tasks => console.log(`Loaded ${tasks.length} tasks`)), 
+      catchError(this.handleError) 
+    ); 
+  } 
+ 
+  // GET single task by ID 
+  getTask(id: number): Observable<Task> { 
+    return this.http.get<Task>(`${this.apiUrl}/${id}`) 
+
+Angular 101 Workshop ISTMT Sabri BARBARIA 4-Hour Hands-On Training 
+ 
+Page 26 | Angular 101 Workshop 
+      .pipe(catchError(this.handleError)); 
+  } 
+ 
+  // POST - create new task 
+  createTask(task: Omit<Task, 'id'>): Observable<Task> { 
+    return this.http.post<Task>(this.apiUrl, task).pipe( 
+      tap(created => console.log('Created task:', created.id)), 
+      catchError(this.handleError) 
+    ); 
+  } 
+ 
+  // PUT - full update (replace entire resource) 
+  updateTask(id: number, task: Task): Observable<Task> { 
+    return this.http.put<Task>(`${this.apiUrl}/${id}`, task); 
+  } 
+ 
+  // PATCH - partial update (only changed fields) 
+  patchTask(id: number, changes: Partial<Task>): Observable<Task> { 
+    return this.http.patch<Task>(`${this.apiUrl}/${id}`, changes); 
+  } 
+ 
+  // DELETE 
+  deleteTask(id: number): Observable<void> { 
+    return this.http.delete<void>(`${this.apiUrl}/${id}`).pipe( 
+      tap(() => console.log('Deleted task:', id)), 
+      catchError(this.handleError) 
+    ); 
+  } 
+ 
+  private handleError(error: HttpErrorResponse): Observable<never> { 
+    let message = 'An unexpected error occurred'; 
+    if (error.status === 0) message = 'Network error - check your connection'; 
+    else if (error.status === 401) message = 'Unauthorized - please log in'; 
+    else if (error.status === 403) message = 'Forbidden - insufficient 
+permissions'; 
+    else if (error.status === 404) message = 'Resource not found'; 
+    else if (error.status >= 500) message = 'Server error - try again later'; 
+    return throwError(() => new Error(message)); 
+  } 
+} 
+ 
+9.3 Consuming HTTP in Components - The Async Pipe Pattern 
+// task-list.component.ts 
+@Component({ 
+  template: ` 
+    <div class='toolbar'> 
+      <select (change)='filterByStatus($event)'> 
+        <option value=''>All</option> 
+        <option value='pending'>Pending</option> 
+
+Angular 101 Workshop ISTMT Sabri BARBARIA 4-Hour Hands-On Training 
+ 
+Page 27 | Angular 101 Workshop 
+        <option value='completed'>Completed</option> 
+      </select> 
+      <span>Total: {{ totalCount$ | async }}</span> 
+    </div> 
+ 
+    <!-- async pipe: subscribes + unsubscribes automatically --> 
+    <ng-container *ngIf='tasks$ | async as tasks; else loading'> 
+      <app-task-card 
+        *ngFor='let task of tasks; trackBy: trackById' 
+        [task]='task' 
+        (statusChanged)='onStatusChange($event)' 
+      ></app-task-card> 
+      <p *ngIf='tasks.length === 0'>No tasks found.</p> 
+    </ng-container> 
+    <ng-template #loading><app-spinner></app-spinner></ng-template> 
+  ` 
+}) 
+export class TaskListComponent { 
+  private statusFilter$ = new BehaviorSubject<string>(''); 
+ 
+  tasks$ = this.statusFilter$.pipe( 
+    switchMap(status => this.taskApi.getTasks(status ? { status } : {})), 
+    catchError(err => { this.error = err.message; return of([]); }) 
+  ); 
+ 
+  error = ''; 
+ 
+  constructor(private taskApi: TaskApiService) {} 
+ 
+  filterByStatus(event: Event): void { 
+    const status = (event.target as HTMLSelectElement).value; 
+    this.statusFilter$.next(status); 
+  } 
+ 
+  onStatusChange(task: Task): void { 
+    this.taskApi.patchTask(task.id, { completed: task.completed }) 
+      .subscribe({ error: err => this.error = err.message }); 
+  } 
+ 
+  trackById(_: number, t: Task) { return t.id; } 
+} 
+ 
+9.4 HTTP Interceptors 
+// Class-based interceptor (NgModule approach) 
+@Injectable() 
+export class AuthInterceptor implements HttpInterceptor { 
+  intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> { 
+    const token = localStorage.getItem('auth_token'); 
+ 
+
+Angular 101 Workshop ISTMT Sabri BARBARIA 4-Hour Hands-On Training 
+ 
+Page 28 | Angular 101 Workshop 
+    const authReq = token 
+      ? req.clone({ setHeaders: { Authorization: `Bearer ${token}` } }) 
+      : req; 
+ 
+    return next.handle(authReq).pipe( 
+      catchError(err => { 
+        if (err.status === 401) inject(Router).navigate(['/login']); 
+        return throwError(() => err); 
+      }) 
+    ); 
+  } 
+} 
+ 
+// Register in AppModule: 
+providers: [{ provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true }] 
+ 
+// Functional interceptor (Angular 15+ standalone) 
+export const authInterceptor: HttpInterceptorFn = (req, next) => { 
+  const token = inject(AuthService).getToken(); 
+  return token 
+    ? next(req.clone({ setHeaders: { Authorization: `Bearer ${token}` } })) 
+    : next(req); 
+}; 
+  
+
+Angular 101 Workshop ISTMT Sabri BARBARIA 4-Hour Hands-On Training 
+ 
+Page 29 | Angular 101 Workshop 
+Module 10: Best Practices & Next Steps 
+Duration: 10 minutes  |  Format: Review & Discussion 
+10.1 Angular Best Practices 
+Category Best Practice 
+Performance Use OnPush change detection on components that receive data via @Input 
+Performance Always use trackBy with *ngFor / @for on large lists 
+Performance Lazy-load feature modules to reduce initial bundle size 
+RxJS Use async pipe in templates instead of manual subscribe/unsubscribe 
+RxJS Use takeUntilDestroyed() (Angular 16+) for component-scoped subscriptions 
+Architecture Move business logic to services - keep components thin 
+Architecture Use interfaces and TypeScript strict mode throughout 
+Architecture Organise code as feature modules (each feature in its own folder) 
+Security Never use innerHTML without DomSanitizer - prevents XSS attacks 
+DOM Never directly manipulate the DOM - use Renderer2 or Angular CDK 
+Testing Write unit tests for services (pure TS, no DOM required) 
+DX Use Angular DevTools extension for performance profiling and debugging 
+ 
+10.2 Full Project Structure (Task Manager) 
+task-manager/src/app/ 
+  core/                       <- Singleton services (loaded once) 
+    services/ 
+      auth.service.ts 
+      notification.service.ts 
+    interceptors/ 
+      auth.interceptor.ts 
+    guards/ 
+      auth.guard.ts 
+    core.module.ts 
+  shared/                     <- Reusable components/pipes/directives 
+    components/ 
+      spinner/ 
+      empty-state/ 
+    pipes/ 
+      time-ago.pipe.ts 
+      priority-label.pipe.ts 
+    directives/ 
+      highlight.directive.ts 
+    shared.module.ts 
+  features/                   <- Feature modules (lazy loaded) 
+
+Angular 101 Workshop ISTMT Sabri BARBARIA 4-Hour Hands-On Training 
+ 
+Page 30 | Angular 101 Workshop 
+    tasks/ 
+      components/ 
+        task-card/ 
+        task-list/ 
+        task-form/ 
+        task-detail/ 
+      services/ 
+        task.service.ts 
+        task-api.service.ts 
+      models/ 
+        task.model.ts 
+      tasks-routing.module.ts 
+      tasks.module.ts 
+    dashboard/ 
+    reports/ 
+  app-routing.module.ts 
+  app.module.ts 
+  app.component.ts 
+ 
+10.3 Roadmap: What to Learn Next 
+• RxJS Deep Dive — operators: switchMap, mergeMap, combineLatest, debounceTime, 
+distinctUntilChanged 
+• Angular Signals (v16+) — signal(), computed(), effect() for granular reactivity 
+• NgRx or Akita — state management patterns for large-scale applications 
+• Angular Material + CDK — Google Material Design + drag-drop, virtual scroll, overlay 
+• Server-Side Rendering (SSR) with Angular Universal + Hydration 
+• Progressive Web Apps (PWA) with @angular/pwa — offline support, push notifications 
+• Unit & Integration Testing — Jasmine, Karma, Jest, TestBed 
+• E2E Testing with Cypress or Playwright 
+• Performance — lazy loading strategies, bundle analysis with webpack-bundle-analyzer 
+• Micro-Frontends with Module Federation (Webpack 5) 
+ 
+10.4 Key Resources 
+Resource URL / Description 
+Official Docs angular.dev - unified documentation (Angular 17+) 
+Angular Blog blog.angular.io - release notes, guides, announcements 
+Angular YouTube youtube.com/@Angular - official tutorials and conference talks 
+ng-conf ngconf.org - annual Angular community conference (recordings free) 
+RxJS Docs rxjs.dev - complete operator reference with marble diagrams 
+Angular Material material.angular.io - component library docs 
+StackBlitz stackblitz.com - instant Angular playground in browser 
+
+Angular 101 Workshop ISTMT Sabri BARBARIA 4-Hour Hands-On Training 
+ 
+Page 31 | Angular 101 Workshop 
+Angular University angular-university.io - in-depth courses 
+Angular DevTools Chrome Web Store - debugging, profiling, component tree 
+ 
+Congratulations! You've completed Angular 101 
+Keep building, keep learning. The Angular community welcomes you! 
+ 

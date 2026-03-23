@@ -1,0 +1,29 @@
+<section class="task-list">
+  <div class="toolbar">
+    <h2>Tasks</h2>
+    <a class="btn" routerLink="/add">Create New Task</a>
+  </div>
+
+  <div class="counts">
+    <span>Pending: {{ pendingCount$ | async }}</span>
+    <span>Completed: {{ completedCount$ | async }}</span>
+  </div>
+
+  <ng-container *ngIf="tasks$ | async as tasks; else noTasks">
+    <div class="cards" *ngFor="let task of tasks; trackBy: trackById">
+      <app-task-card
+        [task]="task"
+        (statusChanged)="onStatusChange($event)">
+      </app-task-card>
+      <div class="card-actions">
+        <a class="link" [routerLink]="['/tasks', task.id]">Details</a>
+        <a class="link" [routerLink]="['/tasks', task.id, 'edit']">Edit</a>
+        <button class="delete" (click)="onDelete(task)">Delete</button>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-template #noTasks>
+    <p class="empty">No tasks found. Use + New Task to add one.</p>
+  </ng-template>
+</section>

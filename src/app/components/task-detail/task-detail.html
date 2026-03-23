@@ -1,0 +1,24 @@
+<section class="task-detail" *ngIf="task; else missingTask">
+  <h2>{{ task.title }}</h2>
+  <p>{{ task.description }}</p>
+  <div class="meta">
+    <span class="badge {{ task.priority }}">{{ task.priority | titlecase }}</span>
+    <span>Due: {{ task.dueDate | date:'mediumDate' }}</span>
+    <span>Status: {{ task.completed ? 'Completed' : 'Pending' }}</span>
+  </div>
+  <div class="tags" *ngIf="task.tags?.length">
+    <strong>Tags:</strong>
+    <span *ngFor="let tag of task.tags">{{ tag }}</span>
+  </div>
+
+  <div class="actions">
+    <button (click)="toggleComplete()" [disabled]="!task">{{ task.completed ? 'Re-open Task' : 'Mark Complete' }}</button>
+    <button (click)="goEdit()">Edit</button>
+    <button (click)="deleteTask()">Delete</button>
+    <button (click)="goBack()">Back</button>
+  </div>
+</section>
+
+<ng-template #missingTask>
+  <p>Task not found. Redirecting...</p>
+</ng-template>

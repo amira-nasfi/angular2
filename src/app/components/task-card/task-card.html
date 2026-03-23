@@ -1,0 +1,15 @@
+<div class="task-card">
+  <h3>{{ task.title }}</h3>
+
+  <p>{{ task.description }}</p>
+
+  <span class="priority" [class.high]="task.priority === 'high'" [class.medium]="task.priority === 'medium'" [class.low]="task.priority === 'low'">
+    {{ task.priority }}
+  </span>
+
+  <p>Due: {{ task.dueDate | date:'mediumDate' }}</p>
+
+  <button (click)="markComplete()" [disabled]="task.completed">
+    {{ task.completed ? 'Completed' : 'Mark Complete' }}
+  </button>
+</div>

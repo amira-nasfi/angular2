@@ -1,0 +1,42 @@
+.task-detail {
+  max-width: 700px;
+  margin: 2rem auto;
+  padding: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 0.5rem;
+  background: #fff;
+
+  h2 {
+    margin-bottom: 0.75rem;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .badge {
+    padding: 0.3rem 0.6rem;
+    border-radius: 0.3rem;
+    background: #ddd;
+  }
+  .badge.high { background: #e53935; color: #fff; }
+  .badge.medium { background: #fb8c00; color: #fff; }
+  .badge.low { background: #43a047; color: #fff; }
+
+  .actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  button {
+    padding: 0.35rem 0.8rem;
+    border: 1px solid #999;
+    background: #f5f5f5;
+    border-radius: 0.3rem;
+    cursor: pointer;
+  }
+}

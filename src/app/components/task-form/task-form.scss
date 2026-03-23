@@ -1,0 +1,46 @@
+.task-form {
+  max-width: 540px;
+  margin: 2rem auto;
+  display: grid;
+  gap: 1rem;
+}
+
+label {
+  font-weight: 600;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 0.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.errors {
+  color: #b00020;
+  font-size: 0.9rem;
+}
+
+.tag-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+button[type='submit'] {
+  background: #0078d4;
+  color: white;
+  border: 0;
+  padding: 0.6rem 1rem;
+  margin-right: 0.5rem;
+  border-radius: 0.3rem;
+}
+
+button[type='button'] {
+  border: 1px solid #999;
+  background: white;
+  padding: 0.4rem 0.8rem;
+  border-radius: 0.3rem;
+  cursor: pointer;
+}
