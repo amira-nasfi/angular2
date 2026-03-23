@@ -20,6 +20,14 @@ yarn-error.log
 .settings/
 *.sublime-workspace
 
+# AI Assistant configurations
+.claude/
+.cursor/
+.gemini/
+.windsurf/
+.junie/
+.copilot/
+
 # Visual Studio Code
 .vscode/*
 !.vscode/settings.json

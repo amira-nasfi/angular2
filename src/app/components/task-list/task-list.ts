@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { TaskCardComponent } from '../task-card/task-card';
@@ -14,11 +14,11 @@ import { Task } from '../../models/task.model';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class TaskListComponent {
+  private taskService = inject(TaskService);
+
   tasks$ = this.taskService.tasks$;
   pendingCount$ = this.taskService.pendingTasks$;
   completedCount$ = this.taskService.completedCount$;
-
-  constructor(private taskService: TaskService) {}
 
   onStatusChange(task: Task): void {
     this.taskService.updateTask({ ...task, completed: !task.completed });
